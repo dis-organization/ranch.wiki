@@ -20,7 +20,8 @@ Here's one way with the RNetCDF package.  The problems:
 * still needs attribute metadata
 * probably should just use float
 * if use ncdf4 apply with float type and compression (??)
-* 
+* use `prefill = FALSE`
+* don't use sync
 
 ```R
 library(RNetCDF)
@@ -28,7 +29,7 @@ library(raadtools)
 sf <- sstfiles()
 n <- nrow(sf)
 #sf <- sf[seq(n), ]
-nc <- create.nc("sst-avhrr-only-v2.nc", large = TRUE, clobber = TRUE)
+nc <- create.nc("sst-avhrr-only-v2.nc", large = TRUE, clobber = TRUE, prefill = FALSE)
 dim.def.nc(nc, "time", n, unlim = TRUE)
 dim.def.nc(nc, "lat", 720)
 dim.def.nc(nc, "lon", 1440)
@@ -50,7 +51,7 @@ if (i == 1) {
 }
 if (i %% 100 == 0) {
   print(i)
- sync.nc(nc)
+ ##sync.nc(nc)
 }
 time <- var.get.nc(ncin, "time")
 var.put.nc(nc, "sst", sst, c(1, 1, i), c(1440, 720, 1))
