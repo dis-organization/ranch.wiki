@@ -66,3 +66,24 @@ b <- brick("sst-avhrr-only-v2.nc")
 plot(extract(b, 1e5)[1,])
 plot(b[[1]])
 ```
+
+## with operators
+
+```R
+outpath <- "/mnt/raad_nc/sst"
+
+sf <- raadtools::sstfiles()
+system.time({
+for (i in seq(nrow(sf))) {
+  fname <- sf$fullname[i]
+#plot(raster(fname))
+system(sprintf("ncwa -O -a zlev -v sst -B 'ice < 0' %s out3.nc", fname))
+system("ncpdq out3.nc -O out2.nc", F, T, T)
+year <- basename(dirname(dirname(fname)))
+if (!file.exists(file.path(outpath, year))) dir.create(file.path(outpath, year))
+system(sprintf("ncks out2.nc %s  -O --mk_rec_dmn time --fl_fmt=64bit  --netcdf4 -L 1", 
+               file.path(outpath, year, sprintf("sst_%s", basename(fname)))))
+unlink("out2.nc out3.nc")
+}
+})
+```
