@@ -1,5 +1,19 @@
 ## NetCDF general concepts
 
+* **Variables** this is the bulk data, stored in *arrays*
+* **Dimensions** these define the *shape* and *size* of the **variable**
+* **Attributes** these store *metadata* that give **meaning** to the **variables** and their **dimensions**
+
+
+* start with ncdump
+* then you want to know about ncgen
+* explore directly with Panoply
+
+## Language specifics
+
+Python, R, Matlab all have multiple ways of reading and interacting with NetCDF. 
+
+
 
 ## Several example files
 
