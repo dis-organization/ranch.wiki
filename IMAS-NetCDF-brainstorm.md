@@ -2,7 +2,14 @@
 
 * **Variables** this is the bulk data, stored in *arrays*
 * **Dimensions** these define the *shape* and *size* of the **variable**
-* **Attributes** these store *metadata* that give **meaning** to the **variables** and their **dimensions**
+* **Attributes** these store *metadata* that give *meaning* to the **variables** and their **dimensions**
+
+A specific example could be a map of sea surface temperature, for the entire globe at 1-degree resolution. 
+
+* the variable is the 360x180x1 temperature values in a matrix/array
+* the dimensions are "longitude" (with length 360) and "latitude" (with length 180) and a single time step (we know when we measured the values)
+* the attributes store the extra details we need to find the values for each step in the dimensions, the units of the temperature measurement, the units of the dimension values, and **global** metadata about who measured it and how. 
+
 
 
 * start with ncdump
